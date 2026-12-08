@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N = 1 the sole permutation fixes its only label. The two endpoint indicators both equal one, and both differences are zero.",
+      "clause": "positive-size",
+      "conclusion": "The signed integer equation is fix₁(π) − fix_N(π) = fix₁(π) − fix₁(τ(π)), with f = fix₁ and c = 0.",
+      "definitions": "For every positive integer N and every permutation of {1,…,N}. Lean writes N = n + 1 and encodes paper labels by Fin indices plus one.",
+      "dependencies": "Definition 2.8 fixes the endpoint labels and Table 4 ranges over the positive sizes of their symmetric groups.",
+      "hypotheses": "The size is positive and the input is a bijective permutation. The source imposes no additional hypothesis.",
+      "nonvacuity": "At N = 3, π = 132 is sent to 213. The first and last indicators of π are 1 and 0, and the first indicator of its image is 0, so both sides are 1.",
+      "quantifiers": "For every positive integer N and every permutation of {1,…,N}. Lean writes N = n + 1 and encodes paper labels by Fin indices plus one.",
+      "scope_and_credit": "Peter Mao is the sole author and put forward the function in Table 4 of arXiv:2610.40882v1 (2026). The caption reports checks at N = 4, 5, 6, 7. The same version proves the laws in §5 that imply the complete row. The TrureTuring contributors formally proved the row in MaoFoaticRowFive.table4_row5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the sole permutation fixes its only label. The two endpoint indicators both equal one, and both differences are zero.",
+      "clause": "canonical-foata",
+      "conclusion": "The signed integer equation is fix₁(π) − fix_N(π) = fix₁(π) − fix₁(τ(π)), with f = fix₁ and c = 0.",
+      "definitions": "Canonical cycles start with their maximum, appear in ascending order of maxima, and include singletons. Their concatenation is represented by the unique one-line permutation. The inverse Foata map splits immediately before every new left-to-right maximum.",
+      "dependencies": "Definitions 2.4 and 2.9. The bijection and the compiled comparison determine the values of Function.invFun on all inputs.",
+      "hypotheses": "The size is positive and the input is a bijective permutation. The source imposes no additional hypothesis.",
+      "nonvacuity": "At N = 3, π = 132 is sent to 213. The first and last indicators of π are 1 and 0, and the first indicator of its image is 0, so both sides are 1.",
+      "quantifiers": "For every positive integer N and every permutation of {1,…,N}. Lean writes N = n + 1 and encodes paper labels by Fin indices plus one.",
+      "scope_and_credit": "Peter Mao is the sole author and put forward the function in Table 4 of arXiv:2610.40882v1 (2026). The caption reports checks at N = 4, 5, 6, 7. The same version proves the laws in §5 that imply the complete row. The TrureTuring contributors formally proved the row in MaoFoaticRowFive.table4_row5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the sole permutation fixes its only label. The two endpoint indicators both equal one, and both differences are zero.",
+      "clause": "inversion-rotation",
+      "conclusion": "The signed integer equation is fix₁(π) − fix_N(π) = fix₁(π) − fix₁(τ(π)), with f = fix₁ and c = 0.",
+      "definitions": "Apply F, then permutation inversion I, then F⁻¹, then reverse the positions and complement the values. The outer rotation is conjugation by label reversal, which is Fin.revPerm in Lean.",
+      "dependencies": "Definitions 2.10–2.11. Inversion in Lean is Equiv.symm.",
+      "hypotheses": "The size is positive and the input is a bijective permutation. The source imposes no additional hypothesis.",
+      "nonvacuity": "At N = 3, π = 132 is sent to 213. The first and last indicators of π are 1 and 0, and the first indicator of its image is 0, so both sides are 1.",
+      "quantifiers": "For every positive integer N and every permutation of {1,…,N}. Lean writes N = n + 1 and encodes paper labels by Fin indices plus one.",
+      "scope_and_credit": "Peter Mao is the sole author and put forward the function in Table 4 of arXiv:2610.40882v1 (2026). The caption reports checks at N = 4, 5, 6, 7. The same version proves the laws in §5 that imply the complete row. The TrureTuring contributors formally proved the row in MaoFoaticRowFive.table4_row5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the sole permutation fixes its only label. The two endpoint indicators both equal one, and both differences are zero.",
+      "clause": "integer-fixed-point-indicators",
+      "conclusion": "The signed integer equation is fix₁(π) − fix_N(π) = fix₁(π) − fix₁(τ(π)), with f = fix₁ and c = 0.",
+      "definitions": "The fixed-point indicator is the integer 1 for a fixed label and 0 otherwise. Fin indices 0 and Fin.last n are paper labels 1 and N.",
+      "dependencies": "Definition 2.8 and the Table 4 statistic.",
+      "hypotheses": "The size is positive and the input is a bijective permutation. The source imposes no additional hypothesis.",
+      "nonvacuity": "At N = 3, π = 132 is sent to 213. The first and last indicators of π are 1 and 0, and the first indicator of its image is 0, so both sides are 1.",
+      "quantifiers": "For every positive integer N and every permutation of {1,…,N}. Lean writes N = n + 1 and encodes paper labels by Fin indices plus one.",
+      "scope_and_credit": "Peter Mao is the sole author and put forward the function in Table 4 of arXiv:2610.40882v1 (2026). The caption reports checks at N = 4, 5, 6, 7. The same version proves the laws in §5 that imply the complete row. The TrureTuring contributors formally proved the row in MaoFoaticRowFive.table4_row5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the sole permutation fixes its only label. The two endpoint indicators both equal one, and both differences are zero.",
+      "clause": "row-five-telescoping",
+      "conclusion": "The signed integer equation is fix₁(π) − fix_N(π) = fix₁(π) − fix₁(τ(π)), with f = fix₁ and c = 0.",
+      "definitions": "The signed integer equation is fix₁(π) − fix_N(π) = fix₁(π) − fix₁(τ(π)), with f = fix₁ and c = 0.",
+      "dependencies": "Table 4 row 5, the caption, Lemma 4.1 Eq. (1), and the endpoint instance of Lemma 5.11 and Corollary 5.12.",
+      "hypotheses": "The size is positive and the input is a bijective permutation. The source imposes no additional hypothesis.",
+      "nonvacuity": "At N = 3, π = 132 is sent to 213. The first and last indicators of π are 1 and 0, and the first indicator of its image is 0, so both sides are 1.",
+      "quantifiers": "For every positive integer N and every permutation of {1,…,N}. Lean writes N = n + 1 and encodes paper labels by Fin indices plus one.",
+      "scope_and_credit": "Peter Mao is the sole author and put forward the function in Table 4 of arXiv:2610.40882v1 (2026). The caption reports checks at N = 4, 5, 6, 7. The same version proves the laws in §5 that imply the complete row. The TrureTuring contributors formally proved the row in MaoFoaticRowFive.table4_row5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91ace8d8febb99527d389683c7f57ccca2aad43c8b8963393ad009f97e760b04",
+  "repository": "lean4human/L4H-20261208-202817-924C-MaoTable4Row5InversionRotationTelescoping",
+  "reviewer_operation": "site-review-5GNAunKkRnTdl9a6mNv9klav8HOOLF5vdRd6mD3YY0A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, bilingual publication and Lean target specify every positive size, every permutation, the signed endpoint statistic, the order in I–Q² and the displayed function with c = 0. At i = N, the split fixed-point condition from Definition 5.9 is exactly π(N) = N. Lemma 5.11 and Corollary 5.12 give preservation of the last fixed-point indicator by F⁻¹ and F. Inversion preserves the condition, and Q² interchanges the two endpoints. Therefore fix₁(τ(π)) = fix_N(π) and the signed difference gives the entire row. The original-conjecture citation preserves the wording of Table 4. The literature credit records the same-version derivation, which supports written-result under the import convention. The upstream declaration independently compiles against the frozen proposition.",
+  "source_digest": "fddd1f69ed949180e4ce9811cc3e284f986eb73cea8ca688736fc7025cf4035b",
+  "target_id": "proposition"
+}
