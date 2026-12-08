@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-202817-924C-MaoTable4Row5InversionRotationTelescoping",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a permutation $\\pi$, write each cycle with its largest label first, including singleton cycles at fixed points. Order these cycles by increasing largest label. Erasing their parentheses gives the one-line permutation $F(\\pi)$. Its inverse $F^{-1}$ recovers the cycles by splitting the word just before each left-to-right maximum.\n\nLet $I$ take the inverse of a permutation. Let $R$ reverse the positions in one-line notation and let $C$ replace each value $i$ by $N+1-i$. Write $Q^2=C\\circ R$ for rotation. The inversion–rotation action of row 5 is $\\tau=Q^2\\circ F^{-1}\\circ I\\circ F$.\n\nFor $i\\in\\{1,\\ldots,N\\}$, let $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, with the bracket equal to $1$ if its condition holds and $0$ otherwise. With the specified telescoping function $f=\\operatorname{fix}_1$ and constant $c=0$, does the following pointwise identity hold for every positive integer $N$ and every $\\pi\\in S_N$?\n\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)\n=\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_1(\\tau(\\pi)).\n$$",
+          "title": "Mao’s Foatic Homomesy, Table 4 row 5, on the inversion–rotation telescoping identity",
+          "value": "The identity identifies the first fixed-point indicator as an explicit telescoping function. Summing along any inversion–rotation orbit gives equal averages of the first and last fixed-point indicators."
+        },
+        "zh": {
+          "statement": "将置换 $\\pi$ 的每个循环从其中的最大标号写起，不动点写成单元素循环。按各循环的最大标号递增排列，去掉括号后得到单行置换 $F(\\pi)$。其逆映射 $F^{-1}$ 在单行字的每个从左到右极大元之前切分，还原各循环。\n\n令 $I$ 对置换求逆。令 $R$ 反转单行记法中的位置顺序，令 $C$ 把每个值 $i$ 替换为 $N+1-i$。记旋转为 $Q^2=C\\circ R$。第 5 行的求逆–旋转作用为 $\\tau=Q^2\\circ F^{-1}\\circ I\\circ F$。\n\n对 $i\\in\\{1,\\ldots,N\\}$，记 $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$。括号内条件成立时取值 $1$，否则取值 $0$。取表中指定的望远镜函数 $f=\\operatorname{fix}_1$ 和常数 $c=0$。对每个正整数 $N$ 和每个 $\\pi\\in S_N$，下列逐点恒等式是否成立？\n\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)\n=\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_1(\\tau(\\pi)).\n$$",
+          "title": "Mao《Foatic Homomesy》表 4 第 5 行的求逆–旋转望远镜恒等式猜想",
+          "value": "该恒等式给出首位不动点指示函数这一显式望远镜函数。沿任一求逆–旋转轨道求和，可得首末两位不动点指示函数的平均值相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Mao"
+        ],
+        "locator": "Section 7, Table 4, row 5 (inversion–rotation), printed and PDF p. 36. The conjectures are introduced on p. 35.",
+        "path": "README.md",
+        "prior_credit": "Peter Mao proposes this pointwise identity in Table 4 and the caption reports exact checks at sizes 4, 5, 6 and 7. TrureTuring contributors prove the identity for all positive sizes in MaoFoaticRowFive.table4_row5 at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+        "revision": "743d065e2aad74e09d0cdfa0f2bf34f4518aefa8",
+        "sha256": "fddd1f69ed949180e4ce9811cc3e284f986eb73cea8ca688736fc7025cf4035b"
+      },
+      "state": "preparing",
+      "target_digest": "2942b79e9d38856d80840813b237fce4af6e0e1e4cba5685c08dd18b2f7ad0eb"
+    }
+  }
 }
