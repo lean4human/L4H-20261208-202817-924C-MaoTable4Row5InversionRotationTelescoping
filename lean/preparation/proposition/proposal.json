@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N$ be a positive integer and $\\pi$ any permutation of $\\{1,\\ldots,N\\}$.",
+      "id": "positive-size",
+      "lean_fragment": "∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a permutation $\\pi$, write each cycle with its largest label first, including singleton cycles at fixed points. Order these cycles by increasing largest label. Erasing their parentheses gives the one-line permutation $F(\\pi)$. Its inverse $F^{-1}$ recovers the cycles by splitting the word just before each left-to-right maximum.",
+      "id": "canonical-foata",
+      "lean_fragment": "def MaoRowFive.canonicalWord {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    List (Fin (n + 1)) :=\n  let maxima := Finset.univ.filter fun x => ∀ y, p.SameCycle x y → y ≤ x\n  (maxima.sort (· ≤ ·)).flatMap fun x => if p x = x then [x] else p.toList x\n\n/-- Read the canonical word as a permutation. -/\nnoncomputable def MaoRowFive.foata {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  Function.invFun (fun w : Equiv.Perm (Fin (n + 1)) => List.ofFn fun i => w i)\n    (MaoRowFive.canonicalWord p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I$ take the inverse of a permutation. Let $R$ reverse the positions in one-line notation and let $C$ replace each value $i$ by $N+1-i$. Write $Q^2=C\\circ R$ for rotation. The inversion–rotation action of row 5 is $\\tau=Q^2\\circ F^{-1}\\circ I\\circ F$.",
+      "id": "inversion-rotation",
+      "lean_fragment": "noncomputable def MaoRowFive.inversionRotation {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  let decoded := Function.invFun (@MaoRowFive.foata n) (MaoRowFive.foata p).symm\n  (Fin.revPerm.trans decoded).trans Fin.revPerm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $i\\in\\{1,\\ldots,N\\}$, let $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, with the bracket equal to $1$ if its condition holds and $0$ otherwise.",
+      "id": "integer-fixed-point-indicators",
+      "lean_fragment": "def MaoRowFive.fix {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (i : Fin (n + 1)) : ℤ :=\n  if p i = i then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $i\\in\\{1,\\ldots,N\\}$, let $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, with the bracket equal to $1$ if its condition holds and $0$ otherwise. With the specified telescoping function $f=\\operatorname{fix}_1$ and constant $c=0$, does the following pointwise identity hold for every positive integer $N$ and every $\\pi\\in S_N$?\n\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)\n=\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_1(\\tau(\\pi)).\n$$",
+      "id": "row-five-telescoping",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1))),\n    MaoRowFive.fix p 0 - MaoRowFive.fix p (Fin.last n) =\n      MaoRowFive.fix p 0 - MaoRowFive.fix (MaoRowFive.inversionRotation p) 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-743d065e2aad74e09d0cdfa0f2bf34f4518aefa8",
+  "reading": {
+    "en": {
+      "contribution": "The first fixed-point indicator supplies the exact difference at each permutation. At i = N, the split fixed-point condition from Definition 5.9 is exactly π(N) = N. Lemma 5.11 and Corollary 5.12 give preservation of the last fixed-point indicator by F⁻¹ and F. Inversion preserves the condition, and Q² interchanges the two endpoints. Therefore fix₁(τ(π)) = fix_N(π) and the signed difference gives the entire row.",
+      "credit": "Peter Mao is the sole author and put forward the function in Table 4 of arXiv:2610.40882v1 (2026). The caption reports checks at N = 4, 5, 6, 7. The same version proves the laws in §5 that imply the complete row. The TrureTuring contributors formally proved the row in MaoFoaticRowFive.table4_row5. https://arxiv.org/html/2610.40882v1#S5.Thmtheorem11",
+      "motivation": "Mao asks for an explicit telescoping function that gives zero average for the endpoint difference along every inversion–rotation orbit.",
+      "statement": "For a permutation $\\pi$, write each cycle with its largest label first, including singleton cycles at fixed points. Order these cycles by increasing largest label. Erasing their parentheses gives the one-line permutation $F(\\pi)$. Its inverse $F^{-1}$ recovers the cycles by splitting the word just before each left-to-right maximum.\n\nLet $I$ take the inverse of a permutation. Let $R$ reverse the positions in one-line notation and let $C$ replace each value $i$ by $N+1-i$. Write $Q^2=C\\circ R$ for rotation. The inversion–rotation action of row 5 is $\\tau=Q^2\\circ F^{-1}\\circ I\\circ F$.\n\nFor $i\\in\\{1,\\ldots,N\\}$, let $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$, with the bracket equal to $1$ if its condition holds and $0$ otherwise. With the specified telescoping function $f=\\operatorname{fix}_1$ and constant $c=0$, does the following pointwise identity hold for every positive integer $N$ and every $\\pi\\in S_N$?\n\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)\n=\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_1(\\tau(\\pi)).\n$$",
+      "title": "Mao’s Foatic Homomesy, Table 4 row 5, on the inversion–rotation telescoping identity"
+    },
+    "zh": {
+      "contribution": "第 5 行指定首位不动点指标。定义 5.9 在末位的分裂不动条件正是末位不动。引理 5.11 和推论 5.12 表明正逆 Foata 双射保持这一条件。取逆也保持该条件，外层旋转把它移到首位，因而推出任意正规模的逐点恒等式。",
+      "credit": "Peter Mao 在 2026 年《Foatic Homomesy》的表 4 第 5 行提出该函数，并在同版证明了推出恒等式所需的引理。TrureTuring 贡献者以 MaoFoaticRowFive.table4_row5 形式化整条恒等式。",
+      "motivation": "Mao 寻找一个显式望远镜函数，使首末不动点指标之差沿每条求逆–旋转轨道的平均为零。",
+      "statement": "将置换 $\\pi$ 的每个循环从其中的最大标号写起，不动点写成单元素循环。按各循环的最大标号递增排列，去掉括号后得到单行置换 $F(\\pi)$。其逆映射 $F^{-1}$ 在单行字的每个从左到右极大元之前切分，还原各循环。\n\n令 $I$ 对置换求逆。令 $R$ 反转单行记法中的位置顺序，令 $C$ 把每个值 $i$ 替换为 $N+1-i$。记旋转为 $Q^2=C\\circ R$。第 5 行的求逆–旋转作用为 $\\tau=Q^2\\circ F^{-1}\\circ I\\circ F$。\n\n对 $i\\in\\{1,\\ldots,N\\}$，记 $\\operatorname{fix}_i(\\pi)=[\\pi(i)=i]$。括号内条件成立时取值 $1$，否则取值 $0$。取表中指定的望远镜函数 $f=\\operatorname{fix}_1$ 和常数 $c=0$。对每个正整数 $N$ 和每个 $\\pi\\in S_N$，下列逐点恒等式是否成立？\n\n$$\n\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_N(\\pi)\n=\\operatorname{fix}_1(\\pi)-\\operatorname{fix}_1(\\tau(\\pi)).\n$$",
+      "title": "Mao《Foatic Homomesy》表 4 第 5 行的求逆–旋转望远镜恒等式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-202817-924C-MaoTable4Row5InversionRotationTelescoping",
+  "review_scope": {
+    "boundary_cases": "At N = 1 the sole permutation fixes its only label. The two endpoint indicators both equal one, and both differences are zero.",
+    "correspondence": {
+      "conclusion": "The signed integer equation is fix₁(π) − fix_N(π) = fix₁(π) − fix₁(τ(π)), with f = fix₁ and c = 0.",
+      "correspondence": "Lean spells the two endpoint indices 0 and Fin.last n. Its two invFun applications are justified by the one-line encoding and the Foata bijection. Reversing the input and output labels gives C ∘ R.",
+      "definitions": "Canonical cycles start with their maximum, appear in ascending order of maxima, and include singletons. Their concatenation is represented by the unique one-line permutation. The inverse Foata map splits immediately before every new left-to-right maximum. Apply F, then permutation inversion I, then F⁻¹, then reverse the positions and complement the values. The outer rotation is conjugation by label reversal, which is Fin.revPerm in Lean.",
+      "hypotheses": "For every positive integer N and every permutation of {1,…,N}. Lean writes N = n + 1 and encodes paper labels by Fin indices plus one.",
+      "reviewer": "site-review-5GNAunKkRnTdl9a6mNv9klav8HOOLF5vdRd6mD3YY0A",
+      "scope": "The frozen proposition records the main function from row 5. The caption also proposes the function −fix_N. At i = N, the split fixed-point condition from Definition 5.9 is exactly π(N) = N. Lemma 5.11 and Corollary 5.12 give preservation of the last fixed-point indicator by F⁻¹ and F. Inversion preserves the condition, and Q² interchanges the two endpoints. Therefore fix₁(τ(π)) = fix_N(π) and the signed difference gives the entire row.",
+      "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1 (2026), §7, pp. 35–36, Table 4 row 5. https://arxiv.org/html/2610.40882v1#S7.T4.3.6"
+    },
+    "dependencies": "The independently checked adapter identifies both directions of the frozen Foata map with the pinned bijection and applies MaoFoaticRowFive.table4_row5 at TrureTuring 0f32282effa807a75103fd2a4049cebab2bf2f71. The target itself imports Mathlib.",
+    "domains": "For every positive integer N and every permutation of {1,…,N}. Lean writes N = n + 1 and encodes paper labels by Fin indices plus one.",
+    "nonvacuity": "At N = 3, π = 132 is sent to 213. The first and last indicators of π are 1 and 0, and the first indicator of its image is 0, so both sides are 1.",
+    "preparer": "site-publication-743d065e2aad74e09d0cdfa0f2bf34f4518aefa8",
+    "reviewer": "site-review-5GNAunKkRnTdl9a6mNv9klav8HOOLF5vdRd6mD3YY0A",
+    "source_sha256": "fddd1f69ed949180e4ce9811cc3e284f986eb73cea8ca688736fc7025cf4035b",
+    "target_digest": "2942b79e9d38856d80840813b237fce4af6e0e1e4cba5685c08dd18b2f7ad0eb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "Section 7, Table 4, row 5 (inversion–rotation), printed and PDF p. 36. The conjectures are introduced on p. 35.",
+    "path": "README.md",
+    "prior_credit": "Peter Mao proposes this pointwise identity in Table 4 and the caption reports exact checks at sizes 4, 5, 6 and 7. TrureTuring contributors prove the identity for all positive sizes in MaoFoaticRowFive.table4_row5 at commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+    "revision": "743d065e2aad74e09d0cdfa0f2bf34f4518aefa8",
+    "sha256": "fddd1f69ed949180e4ce9811cc3e284f986eb73cea8ca688736fc7025cf4035b"
+  },
+  "source_digest": "fddd1f69ed949180e4ce9811cc3e284f986eb73cea8ca688736fc7025cf4035b",
+  "sources": {
+    "README.md": {
+      "sha256": "fddd1f69ed949180e4ce9811cc3e284f986eb73cea8ca688736fc7025cf4035b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Write cycles with their maxima first, sort by those maxima and erase parentheses. -/\ndef MaoRowFive.canonicalWord {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    List (Fin (n + 1)) :=\n  let maxima := Finset.univ.filter fun x => ∀ y, p.SameCycle x y → y ≤ x\n  (maxima.sort (· ≤ ·)).flatMap fun x => if p x = x then [x] else p.toList x\n\n/-- Read the canonical word as a permutation. -/\nnoncomputable def MaoRowFive.foata {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  Function.invFun (fun w : Equiv.Perm (Fin (n + 1)) => List.ofFn fun i => w i)\n    (MaoRowFive.canonicalWord p)\n\n/-- Apply Foata, invert the word as a permutation, decode, then rotate. -/\nnoncomputable def MaoRowFive.inversionRotation {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  let decoded := Function.invFun (@MaoRowFive.foata n) (MaoRowFive.foata p).symm\n  (Fin.revPerm.trans decoded).trans Fin.revPerm\n\n/-- Integer-valued fixed-point indicator. Paper labels are Lean indices plus one. -/\ndef MaoRowFive.fix {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (i : Fin (n + 1)) : ℤ :=\n  if p i = i then 1 else 0\n\n/-- Table 4, row 5, with the first fixed-point indicator as the telescoping function. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1))),\n    MaoRowFive.fix p 0 - MaoRowFive.fix p (Fin.last n) =\n      MaoRowFive.fix p 0 - MaoRowFive.fix (MaoRowFive.inversionRotation p) 0\n",
+    "state": "preparing",
+    "target_digest": "2942b79e9d38856d80840813b237fce4af6e0e1e4cba5685c08dd18b2f7ad0eb"
+  },
+  "target_id": "proposition"
+}
